@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tulipes Green Landing</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Space+Grotesk:400,500,600,700|Material+Icons" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/quasar@2.18.6/dist/quasar.prod.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --green-950: #0b2a1f;
+      --green-900: #0f3d2e;
+      --green-800: #14533e;
+      --green-700: #1a6b4d;
+      --green-600: #22845e;
+      --green-500: #2e9b6f;
+      --green-400: #4ab686;
+      --green-300: #76d2a3;
+      --green-200: #b2e8c9;
+      --green-100: #e3f6ea;
+      --ink: #0f172a;
+      --sand: #f3f6f4;
+      --line: #d7e3db;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(1200px 600px at 10% -10%, #e6f7ec, #f8faf9 60%),
+                  radial-gradient(900px 500px at 90% -20%, #d9f2e2, transparent 60%),
+                  var(--sand);
+      font-family: "Space Grotesk", system-ui, -apple-system, Segoe UI, sans-serif;
+      color: var(--ink);
+    }
+
+    .nav-tall .q-toolbar {
+      min-height: 78px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    .hero {
+      padding: 80px 0 40px;
+    }
+
+    .hero-stage {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-slider {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .video-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.1) contrast(1.05);
+      opacity: 0;
+      animation: videoFade 18s infinite;
+    }
+
+    .video-slide.is-2 { animation-delay: 9s; }
+
+    @keyframes videoFade {
+      0% { opacity: 0; }
+      6% { opacity: .9; }
+      45% { opacity: .9; }
+      55% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    .video-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(11,42,31,.65), rgba(11,42,31,.2) 50%, rgba(11,42,31,.6));
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-card {
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.68) 0%, rgba(247, 251, 248, 0.58) 100%);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .mega-menu {
+      width: 1080px;
+      max-width: 95vw;
+      padding: 28px 30px;
+      border-radius: 16px;
+    }
+
+    .menu-title {
+      font-weight: 600;
+      color: var(--green-900);
+      margin-bottom: 12px;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .menu-item:hover {
+      background: var(--green-100);
+      transform: translateX(6px);
+    }
+
+    .feature-card {
+      border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: var(--green-800);
+      background: #fff;
+    }
+
+    .stat-card {
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.68);
+    }
+
+    .glass {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 28px rgba(16, 24, 40, 0.12);
+    }
+
+    .glass-form { }
+
+    .chart-wrap {
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 18px;
+    }
+
+    .chart-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green-700), var(--green-400));
+      margin: 10px 0;
+    }
+
+    .grid-tile {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .btn-cta {
+      min-width: 190px;
+    }
+
+    .btn-right {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .footer {
+      border-top: 1px solid #0f3d2e;
+      background: #0b0f0d;
+      color: #f8fafc;
+    }
+
+    .footer .text-grey-7 {
+      color: #cbd5e1;
+    }
+
+    .footer .q-field__control {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+    }
+
+    .footer .q-field__label {
+      color: #94a3b8;
+    }
+
+    .footer-link {
+      display: inline-block;
+      color: #e2e8f0;
+      text-decoration: none;
+      margin-bottom: 8px;
+    }
+
+    .footer-link:hover {
+      color: #a7f3d0;
+    }
+
+    .sponsor {
+      border: 1px dashed rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 10px 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 11px;
+      color: #e2e8f0;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        padding: 50px 0 20px;
+      }
+    }
+
+    .section-gap {
+      margin-top: 36px;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="q-app"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/quasar@2.18.6/dist/quasar.umd.prod.js"></script>
+
+  <script>
+  const { createApp } = Vue
+
+  createApp({
+    template: `
+      <q-layout view="hHh lpR fFf">
+        <q-header class="bg-white text-dark nav-tall" elevated>
+          <q-toolbar>
+            <div class="text-h6 text-weight-bold">Tulipes</div>
+            <q-space />
+            <q-btn flat label="Home" />
+
+            <q-btn flat label="Products" class="text-weight-medium">
+              <q-menu
+                anchor="bottom middle"
+                self="top middle"
+                class="mega-menu shadow-10"
+                transition-show="scale"
+                transition-hide="scale"
+              >
+                <div class="row q-col-gutter-xl">
+                  <div class="col-12 col-md-3">
+                    <div class="menu-title">Platform</div>
+                    <div class="menu-item">
+                      <q-icon name="dashboard" color="teal"/>
+                      Command Center
+                    </div>
+                    <div class="menu-item">
+                      <q-icon name="insights" color="teal"/>
+                      Growth Analytics
+                    </div>
+                    <div class="menu-item">
+                      <q-icon name="schema" color="teal"/>
+                      Data Pipelines
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-3">
+                    <div class="menu-title">Operations</div>
+                    <div class="menu-item">
+                      <q-icon name="groups" color="primary"/>
+                      Teams
+                    </div>
+                    <div class="menu-item">
+                      <q-icon name="inventory_2" color="primary"/>
+                      Inventory
+                    </div>
+                    <div class="menu-item">
+                      <q-icon name="payments" color="primary"/>
+                      Billing
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-3">
+                    <div class="menu-title">Developer</div>
+                    <div class="menu-item">
+                      <q-icon name="api" color="deep-orange"/>
+                      API Access
+                    </div>
+                    <div class="menu-item">
+                      <q-icon name="bolt" color="deep-orange"/>
+                      Automations
+                    </div>
+                    <div class="menu-item">
+                      <q-icon name="security" color="deep-orange"/>
+                      Security
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-3">
+                    <q-card flat class="bg-green-1 feature-card">
+                      <q-card-section>
+                        <div class="text-h6 text-weight-bold text-teal-9">
+                          New Forecast Hub
+                        </div>
+                        <div class="text-body2 q-mt-sm">
+                          Real-time planning, green-coded insights, and auto-briefs.
+                        </div>
+                        <q-btn color="teal" unelevated label="Explore" class="q-mt-md full-width" />
+                      </q-card-section>
+                    </q-card>
+                  </div>
+                </div>
+              </q-menu>
+            </q-btn>
+
+            <q-btn flat label="Pricing" />
+            <q-btn flat label="Contact" />
+            <q-btn unelevated color="teal" label="Get Started" />
+          </q-toolbar>
+        </q-header>
+
+        <q-page-container>
+          <q-page>
+            <div class="hero hero-stage">
+              <div class="video-slider" aria-hidden="true">
+                <video class="video-slide is-1" autoplay muted loop playsinline poster="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/La_montagne_de_Chelia_en_Alg%C3%A9rie.webm/960px--La_montagne_de_Chelia_en_Alg%C3%A9rie.webm.jpg">
+                  <source src="https://upload.wikimedia.org/wikipedia/commons/6/6b/La_montagne_de_Chelia_en_Alg%C3%A9rie.webm" type="video/webm">
+                </video>
+                <video class="video-slide is-2" autoplay muted loop playsinline poster="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Time_lapse_of_Belezma_National_Park_1.webm/960px--Time_lapse_of_Belezma_National_Park_1.webm.jpg">
+                  <source src="https://upload.wikimedia.org/wikipedia/commons/e/ee/Time_lapse_of_Belezma_National_Park_1.webm" type="video/webm">
+                </video>
+                <div class="video-overlay"></div>
+              </div>
+              <div class="q-px-lg q-px-xl-xl hero-content">
+                <div class="row items-center q-col-gutter-xl">
+                  <div class="col-12 col-md-6">
+                    <div class="pill inline-block q-mb-md">Green Data Suite</div>
+                    <div class="text-h3 text-weight-bold text-white">
+                      Build a clear, modern dashboard with an elegant mega menu.
+                    </div>
+                    <div class="text-body1 q-mt-md text-white">
+                      A starter layout using Quasar: structured navigation, green color chart,
+                      and a bold visual system for a clean web presence.
+                    </div>
+                    <div class="row q-col-gutter-sm q-mt-lg">
+                      <div class="col-auto">
+                        <q-btn unelevated color="teal" label="Start Free Trial" />
+                      </div>
+                      <div class="col-auto">
+                        <q-btn flat color="teal" label="View Demo" />
+                      </div>
+                    </div>
+                    <div class="row q-col-gutter-sm q-mt-lg">
+                      <div class="col-auto">
+                        <q-chip color="green-2" text-color="green-9" icon="check_circle">
+                          No credit card
+                        </q-chip>
+                      </div>
+                      <div class="col-auto">
+                        <q-chip color="green-2" text-color="green-9" icon="check_circle">
+                          7-min setup
+                        </q-chip>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <q-card flat class="hero-card glass">
+                      <q-card-section>
+                        <div class="row items-center q-mb-md">
+                          <div class="text-subtitle1 text-weight-bold">Register for Early Access</div>
+                          <q-space />
+                          <div class="pill">2 min setup</div>
+                        </div>
+                        <q-form class="q-gutter-md">
+                          <div class="row q-col-gutter-sm">
+                            <div class="col-12 col-sm-6">
+                              <q-input filled label="First Name" />
+                            </div>
+                            <div class="col-12 col-sm-6">
+                              <q-input filled label="Last Name" />
+                            </div>
+                          </div>
+                          <q-input filled type="email" label="Email Address" />
+                          <q-input filled type="password" label="Password" />
+                          <q-input filled type="password" label="Confirm Password" />
+                          <q-input filled label="Company Name (optional)" />
+                          <q-toggle label="Send me product updates" color="teal" />
+                          <div class="btn-right">
+                            <q-btn color="teal" unelevated label="Create Account" class="btn-cta" />
+                          </div>
+                          <div class="text-caption text-grey-7">
+                            By signing up you agree to the Tulipes terms and privacy policy.
+                          </div>
+                        </q-form>
+                      </q-card-section>
+                    </q-card>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="q-px-lg q-px-xl-xl q-pb-xl">
+              <div class="row q-col-gutter-lg section-gap">
+                <div class="col-12 col-md-4">
+                  <q-card flat class="stat-card glass">
+                    <q-card-section>
+                      <div class="text-overline text-grey-7">Daily Active</div>
+                      <div class="text-h5 text-weight-bold">84,290</div>
+                      <div class="text-caption text-green-8">+14% vs last week</div>
+                    </q-card-section>
+                  </q-card>
+                </div>
+                <div class="col-12 col-md-4">
+                  <q-card flat class="stat-card glass">
+                    <q-card-section>
+                      <div class="text-overline text-grey-7">Avg. Response</div>
+                      <div class="text-h5 text-weight-bold">2.4s</div>
+                      <div class="text-caption text-green-8">-12% latency</div>
+                    </q-card-section>
+                  </q-card>
+                </div>
+                <div class="col-12 col-md-4">
+                  <q-card flat class="stat-card glass">
+                    <q-card-section>
+                      <div class="text-overline text-grey-7">Saved Hours</div>
+                      <div class="text-h5 text-weight-bold">1,250</div>
+                      <div class="text-caption text-green-8">Automation uplift</div>
+                    </q-card-section>
+                  </q-card>
+                </div>
+              </div>
+
+              <div class="row q-col-gutter-lg q-mt-lg">
+                <div class="col-12 col-md-6">
+                  <q-card flat class="grid-tile glass">
+                    <q-card-section>
+                      <div class="text-subtitle1 text-weight-bold">Workflow Blocks</div>
+                      <div class="text-body2 q-mt-sm">
+                        Drag-and-drop blocks for onboarding, retention, and reporting.
+                      </div>
+                      <div class="row q-col-gutter-sm q-mt-md">
+                        <div class="col-6">
+                          <q-chip color="green-1" text-color="green-9">Retention</q-chip>
+                        </div>
+                        <div class="col-6">
+                          <q-chip color="green-1" text-color="green-9">Automation</q-chip>
+                        </div>
+                        <div class="col-6">
+                          <q-chip color="green-1" text-color="green-9">Forecasting</q-chip>
+                        </div>
+                        <div class="col-6">
+                          <q-chip color="green-1" text-color="green-9">Alerts</q-chip>
+                        </div>
+                      </div>
+                    </q-card-section>
+                  </q-card>
+                </div>
+                <div class="col-12 col-md-6">
+                  <q-card flat class="grid-tile glass">
+                    <q-card-section>
+                      <div class="text-subtitle1 text-weight-bold">Starter Components</div>
+                      <div class="text-body2 q-mt-sm">
+                        Build the rest of your site with ready-to-go blocks.
+                      </div>
+                      <div class="row q-col-gutter-md q-mt-md">
+                        <div class="col-6">
+                          <q-btn outline color="teal" label="Testimonials" class="full-width" />
+                        </div>
+                        <div class="col-6">
+                          <q-btn outline color="teal" label="FAQ" class="full-width" />
+                        </div>
+                        <div class="col-6">
+                          <q-btn outline color="teal" label="Pricing" class="full-width" />
+                        </div>
+                        <div class="col-6">
+                          <q-btn outline color="teal" label="Case Studies" class="full-width" />
+                        </div>
+                      </div>
+                    </q-card-section>
+                  </q-card>
+                </div>
+              </div>
+            </div>
+          </q-page>
+        </q-page-container>
+
+        <div class="footer">
+          <div class="q-px-lg q-px-xl-xl q-py-xl">
+            <div class="row q-col-gutter-xl">
+              <div class="col-12 col-md-4">
+                <div class="text-subtitle1 text-weight-bold">Tulipes</div>
+                <div class="text-body2 text-grey-7 q-mt-sm">
+                  A clean starter layout with a bold green system and elegant navigation.
+                </div>
+                <div class="text-caption text-grey-7 q-mt-md">Algiers, Algeria</div>
+                <div class="text-caption text-grey-7">support@tulipes.io</div>
+                <div class="text-subtitle2 text-weight-bold q-mt-lg q-mb-sm">Sponsors</div>
+                <div class="row q-col-gutter-sm">
+                  <div class="col-auto"><div class="sponsor">Sponsor 1</div></div>
+                  <div class="col-auto"><div class="sponsor">Sponsor 2</div></div>
+                  <div class="col-auto"><div class="sponsor">Sponsor 3</div></div>
+                </div>
+              </div>
+              <div class="col-6 col-md-2">
+                <div class="text-subtitle2 text-weight-bold q-mb-sm">Product</div>
+                <a class="footer-link" href="#">Overview</a><br>
+                <a class="footer-link" href="#">Integrations</a><br>
+                <a class="footer-link" href="#">Pricing</a><br>
+                <a class="footer-link" href="#">Changelog</a>
+              </div>
+              <div class="col-6 col-md-2">
+                <div class="text-subtitle2 text-weight-bold q-mb-sm">Company</div>
+                <a class="footer-link" href="#">About</a><br>
+                <a class="footer-link" href="#">Careers</a><br>
+                <a class="footer-link" href="#">Press</a><br>
+                <a class="footer-link" href="#">Contact</a>
+              </div>
+              <div class="col-12 col-md-4">
+                <div class="text-subtitle2 text-weight-bold q-mb-sm">Newsletter</div>
+                <div class="text-body2 text-grey-7 q-mb-md">
+                  Monthly insights, product tips, and green design inspiration.
+                </div>
+                <div class="row q-col-gutter-sm items-center">
+                  <div class="col">
+                    <q-input dense filled label="Email address" />
+                  </div>
+                  <div class="col-auto">
+                    <q-btn color="teal" unelevated label="Subscribe" />
+                  </div>
+                </div>
+                <div class="row q-col-gutter-sm q-mt-md">
+                  <div class="col-auto">
+                    <q-btn flat round icon="facebook" />
+                  </div>
+                  <div class="col-auto">
+                    <q-btn flat round icon="public" />
+                  </div>
+                  <div class="col-auto">
+                    <q-btn flat round icon="work" />
+                  </div>
+                  <div class="col-auto">
+                    <q-btn flat round icon="alternate_email" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row items-center q-mt-xl">
+              <div class="col-12 col-md-6 text-caption text-grey-7">
+                © 2026 Tulipes. All rights reserved.
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="row justify-end q-col-gutter-md">
+                  <div class="col-auto">
+                    <a class="footer-link" href="#">Privacy</a>
+                  </div>
+                  <div class="col-auto">
+                    <a class="footer-link" href="#">Terms</a>
+                  </div>
+                  <div class="col-auto">
+                    <a class="footer-link" href="#">Cookies</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </q-layout>
+    `
+  })
+  .use(Quasar)
+  .mount('#q-app')
+  </script>
+</body>
+</html>
