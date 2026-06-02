@@ -26,9 +26,19 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   const request = event.request;
-  const url = new URL(request.url);
 
   if (request.method !== 'GET') {
+    return;
+  }
+
+  if (request.url.startsWith('chrome-extension://') || request.url.startsWith('about:') || request.url.startsWith('blob:') || request.url.startsWith('filesystem:')) {
+    return;
+  }
+
+  let url;
+  try {
+    url = new URL(request.url);
+  } catch (err) {
     return;
   }
 
@@ -40,21 +50,27 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  event.respondWith(
-    caches.match(request)
-      .then(cached => {
-        if (cached) {
-          return cached;
-        }
-        return fetch(request).then(response => {
-          if (!response || response.status !== 200 || response.type !== 'basic') {
-            return response;
-          }
-          const responseClone = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, responseClone));
-          return response;
-        });
-      })
-      .catch(() => caches.match('/') || FALLBACK_RESPONSE)
-  );
+  event.respondWith((async () => {
+    try {
+      const cached = await caches.match(request);
+      if (cached) {
+        return cached;
+      }
+
+      const response = await fetch(request);
+      if (!response || response.status !== 200 || response.type !== 'basic') {
+        return response;
+      }
+
+      const responseClone = response.clone();
+      caches.open(CACHE_NAME)
+        .then(cache => cache.put(request, responseClone))
+        .catch(() => {});
+
+      return response;
+    } catch (err) {
+      const fallback = await caches.match('/');
+      return fallback || FALLBACK_RESPONSE;
+    }
+  })());
 });
